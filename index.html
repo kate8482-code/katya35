@@ -955,6 +955,22 @@ section {
   color: var(--muted);
 }
 .hug-count strong { color: var(--gold-soft); font-family: 'Unbounded', sans-serif; }
+#hugBtn.heart-pop {
+  animation: heartPop 0.45s var(--ease-spring);
+}
+#hugBtn.heart-pop .btn-orb {
+  animation: orbBeat 0.45s var(--ease-spring);
+}
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  32% { transform: scale(1.06); box-shadow: 0 18px 56px rgba(255, 59, 127, 0.62); }
+  100% { transform: scale(1); }
+}
+@keyframes orbBeat {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.32); background: rgba(255, 255, 255, 0.32); }
+  100% { transform: scale(1); }
+}
 
 /* ================= MODAL (VIDEO / LETTER) ================= */
 .modal-backdrop {
@@ -1466,7 +1482,7 @@ footer strong { color: var(--gold-soft); }
         <div class="eyebrow">Кнопка срочного антигрустина</div>
         <div class="hug-phrase" id="hugPhrase">Нажми на кнопку, когда захочется дозу любви из Тольятти ✨</div>
         <button class="btn-cta" id="hugBtn">
-          <span>Получить обнимашку через 2 150 км</span>
+          <span>Получить обнимашку через 2&nbsp;150&nbsp;км</span>
           <span class="btn-orb">♥</span>
         </button>
         <div class="hug-count">Отправлено обнимашек в Ольштын: <strong id="hugCounter">35</strong></div>
@@ -1564,16 +1580,33 @@ lyricsBtn.addEventListener('click', () => {
   lyricsArrow.textContent = open ? '↑' : '↓';
 });
 
-/* ========== CONFETTI ENGINE ========== */
+/* ========== CONFETTI & FLOATING HEARTS ENGINE ========== */
 const cCanvas = document.getElementById('confetti');
 const cCtx = cCanvas.getContext('2d');
 let particles = [];
+let cDpr = 1;
 function resizeConfetti() {
-  cCanvas.width = window.innerWidth;
-  cCanvas.height = window.innerHeight;
+  cDpr = Math.min(window.devicePixelRatio || 1, 2);
+  cCanvas.width = Math.floor(window.innerWidth * cDpr);
+  cCanvas.height = Math.floor(window.innerHeight * cDpr);
+  cCanvas.style.width = window.innerWidth + 'px';
+  cCanvas.style.height = window.innerHeight + 'px';
+  cCtx.setTransform(cDpr, 0, 0, cDpr, 0, 0);
 }
 resizeConfetti();
 window.addEventListener('resize', resizeConfetti);
+
+function drawHeart(ctx, size) {
+  const s = size * 0.5;
+  ctx.beginPath();
+  ctx.moveTo(0, -s * 0.25);
+  ctx.bezierCurveTo(-s * 0.08, -s * 0.95, -s * 1.05, -s * 0.95, -s * 1.05, -s * 0.15);
+  ctx.bezierCurveTo(-s * 1.05, s * 0.45, -s * 0.45, s * 0.78, 0, s * 1.12);
+  ctx.bezierCurveTo(s * 0.45, s * 0.78, s * 1.05, s * 0.45, s * 1.05, -s * 0.15);
+  ctx.bezierCurveTo(s * 1.05, -s * 0.95, s * 0.08, -s * 0.95, 0, -s * 0.25);
+  ctx.closePath();
+  ctx.fill();
+}
 
 function burstConfetti(count = 90, originY = 0.45) {
   const colors = ['#F5B864', '#FFD9A0', '#FF3B7F', '#9B5CFF', '#FFFFFF'];
@@ -1581,6 +1614,7 @@ function burstConfetti(count = 90, originY = 0.45) {
     const angle = Math.random() * Math.PI * 2;
     const speed = 3 + Math.random() * 9;
     particles.push({
+      kind: 'rect',
       x: window.innerWidth * (0.25 + Math.random() * 0.5),
       y: window.innerHeight * originY,
       vx: Math.cos(angle) * speed,
@@ -1595,28 +1629,86 @@ function burstConfetti(count = 90, originY = 0.45) {
   if (!animatingConfetti) runConfetti();
 }
 
+function burstHearts(originEl, count = 34) {
+  const colors = ['#FF3B7F', '#FF5C93', '#FF85B3', '#FF2468', '#F5B864', '#FFB3D1', '#FFE0EC'];
+  let cx = window.innerWidth * 0.5;
+  let cy = window.innerHeight * 0.72;
+  let spreadX = 120;
+  if (originEl) {
+    const r = originEl.getBoundingClientRect();
+    cx = r.left + r.width / 2;
+    cy = r.top + r.height / 2;
+    spreadX = Math.max(80, r.width * 0.55);
+  }
+  for (let i = 0; i < count; i++) {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+    const speed = 3.8 + Math.random() * 8.6;
+    particles.push({
+      kind: 'heart',
+      x: cx + (Math.random() - 0.5) * spreadX,
+      y: cy + (Math.random() - 0.5) * 20,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2.4,
+      floatVy: -(2.2 + Math.random() * 2.8),
+      size: 13 + Math.random() * 20,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: (Math.random() - 0.5) * 30,
+      swayPhase: Math.random() * Math.PI * 2,
+      swayFreq: 0.055 + Math.random() * 0.045,
+      swayAmp: 0.55 + Math.random() * 1.05,
+      age: 0,
+      life: 1,
+      decay: 0.0068 + Math.random() * 0.0045
+    });
+  }
+  if (!animatingConfetti) runConfetti();
+}
+
 let animatingConfetti = false;
 function runConfetti() {
   animatingConfetti = true;
-  cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+  cCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
   particles.forEach(p => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.22;
-    p.rot += p.vrot;
-    p.life -= 0.013;
-    cCtx.save();
-    cCtx.globalAlpha = Math.max(0, p.life);
-    cCtx.translate(p.x, p.y);
-    cCtx.rotate(p.rot * Math.PI / 180);
-    cCtx.fillStyle = p.color;
-    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-    cCtx.restore();
+    if (p.kind === 'heart') {
+      p.age++;
+      p.vx *= 0.965;
+      p.vy += (p.floatVy - p.vy) * 0.055;
+      p.swayPhase += p.swayFreq;
+      p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
+      p.y += p.vy;
+      p.life -= p.decay;
+      const popScale = p.age < 10 ? (0.35 + (p.age / 10) * 0.78) : (p.age < 18 ? (1.13 - ((p.age - 10) / 8) * 0.13) : 1);
+      const alpha = p.life > 0.25 ? Math.min(1, p.age / 6) : Math.max(0, p.life / 0.25);
+      cCtx.save();
+      cCtx.globalAlpha = alpha;
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate((p.rot + Math.sin(p.swayPhase) * 12) * Math.PI / 180);
+      cCtx.scale(popScale, popScale);
+      cCtx.shadowColor = p.color;
+      cCtx.shadowBlur = 12;
+      cCtx.fillStyle = p.color;
+      drawHeart(cCtx, p.size);
+      cCtx.restore();
+    } else {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.22;
+      p.rot += p.vrot;
+      p.life -= 0.013;
+      cCtx.save();
+      cCtx.globalAlpha = Math.max(0, p.life);
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate(p.rot * Math.PI / 180);
+      cCtx.fillStyle = p.color;
+      cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      cCtx.restore();
+    }
   });
-  particles = particles.filter(p => p.life > 0);
+  particles = particles.filter(p => p.life > 0 && p.y > -60);
   if (particles.length > 0) {
     requestAnimationFrame(runConfetti);
   } else {
+    cCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     animatingConfetti = false;
   }
 }
@@ -1814,9 +1906,13 @@ const HUGS = [
 ];
 let hugIdx = 0;
 let hugTotal = 35;
+const hugBtnEl = document.getElementById('hugBtn');
 const hugPhraseEl = document.getElementById('hugPhrase');
 const hugCounterEl = document.getElementById('hugCounter');
-document.getElementById('hugBtn').addEventListener('click', () => {
+hugBtnEl.addEventListener('click', () => {
+  hugBtnEl.classList.remove('heart-pop');
+  void hugBtnEl.offsetWidth;
+  hugBtnEl.classList.add('heart-pop');
   hugPhraseEl.style.opacity = '0';
   hugPhraseEl.style.transform = 'translateY(8px)';
   setTimeout(() => {
@@ -1827,7 +1923,7 @@ document.getElementById('hugBtn').addEventListener('click', () => {
     hugPhraseEl.style.opacity = '1';
     hugPhraseEl.style.transform = 'translateY(0)';
   }, 180);
-  burstConfetti(45, 0.72);
+  burstHearts(hugBtnEl, 36);
 });
 
 /* ========== INTERSECTION OBSERVER REVEAL ========== */
