@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Катюша · 35 — Огонь и Свобода | Тольятти → Ольштын</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07060B;
+  --bg-2: #0E0B14;
+  --core: #14101D;
+  --core-2: #1A1525;
+  --gold: #F5B864;
+  --gold-soft: #FFD9A0;
+  --pink: #FF3B7F;
+  --violet: #9B5CFF;
+  --text: #FAF5EF;
+  --muted: rgba(250, 245, 239, 0.66);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-gold: rgba(245, 184, 100, 0.30);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+body.locked { overflow: hidden; height: 100dvh; }
+
+/* Ambient background glows */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 12% 14%, rgba(255, 59, 127, 0.16), transparent 60%),
+    radial-gradient(700px circle at 88% 22%, rgba(245, 184, 100, 0.14), transparent 58%),
+    radial-gradient(680px circle at 50% 85%, rgba(155, 92, 255, 0.14), transparent 62%);
+}
+
+/* Film grain overlay (GPU safe fixed) */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Confetti Canvas */
+#confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+}
+
+/* ================= SPLASH VIP PARCEL GATE ================= */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 59, 127, 0.24), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(245, 184, 100, 0.22), transparent 48%),
+    #07060B;
+  transition: transform 0.85s var(--ease-spring), opacity 0.65s var(--ease);
+}
+.splash.opened {
+  transform: translateY(-100%) scale(0.98);
+  opacity: 0;
+  pointer-events: none;
+}
+.parcel-shell {
+  width: 100%;
+  max-width: 520px;
+  padding: 8px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, rgba(245,184,100,0.22), rgba(255,59,127,0.16), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+}
+.parcel-core {
+  background: linear-gradient(180deg, #161120 0%, #0E0B15 100%);
+  border-radius: 26px;
+  padding: 36px 28px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+}
+.parcel-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px dashed rgba(245, 184, 100, 0.55);
+  background: rgba(245, 184, 100, 0.08);
+  color: var(--gold-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-bottom: 20px;
+}
+.parcel-route {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.75);
+  white-space: nowrap;
+  margin-bottom: 22px;
+}
+.parcel-route .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 12px var(--pink);
+}
+.parcel-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(26px, 6.5vw, 38px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.parcel-title span {
+  background: linear-gradient(100deg, var(--gold-soft), var(--gold), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.parcel-desc {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 380px;
+  margin: 0 auto 28px;
+}
+
+/* Button-in-Button CTA */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 10px 10px 24px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(110deg, var(--gold) 0%, #FF6B8B 58%, var(--pink) 100%);
+  color: #120B17;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 14px 40px rgba(255, 59, 127, 0.34);
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease);
+}
+.btn-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 52px rgba(255, 59, 127, 0.48);
+}
+.btn-cta:active { transform: scale(0.97); }
+.btn-cta .btn-orb {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(18, 11, 23, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s var(--ease-spring);
+}
+.btn-cta:hover .btn-orb { transform: translate(2px, -1px) scale(1.06); }
+
+.splash-mute {
+  display: block;
+  margin: 18px auto 0;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.splash-mute:hover { color: rgba(255,255,255,0.85); }
+
+/* ================= FLOATING ISLAND NAV ================= */
+.island-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 12, 24, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 24px);
+}
+.island-brand {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  margin-right: 6px;
+}
+.island-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.island-links a {
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: background 0.3s, color 0.3s;
+  white-space: nowrap;
+}
+.island-links a:hover {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+}
+.mini-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 184, 100, 0.4);
+  background: rgba(245, 184, 100, 0.14);
+  color: var(--gold-soft);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-spring), background 0.3s;
+}
+.mini-play:active { transform: scale(0.95); }
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eq i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--gold);
+  transition: height 0.2s;
+}
+.playing .eq i:nth-child(1) { animation: eq1 0.65s ease-in-out infinite alternate; }
+.playing .eq i:nth-child(2) { animation: eq2 0.50s ease-in-out infinite alternate; }
+.playing .eq i:nth-child(3) { animation: eq3 0.72s ease-in-out infinite alternate; }
+@keyframes eq1 { from { height: 3px; } to { height: 12px; } }
+@keyframes eq2 { from { height: 5px; } to { height: 10px; } }
+@keyframes eq3 { from { height: 2px; } to { height: 12px; } }
+
+/* ================= LAYOUT & DOUBLE-BEZEL ================= */
+main {
+  position: relative;
+  z-index: 10;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+section {
+  padding: 96px 0;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  background: rgba(245, 184, 100, 0.1);
+  border: 1px solid rgba(245, 184, 100, 0.26);
+  margin-bottom: 18px;
+}
+.sec-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(22px, 4.2vw, 42px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  overflow-wrap: break-word;
+}
+.sec-title em {
+  font-style: normal;
+  background: linear-gradient(95deg, var(--gold-soft), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sec-sub {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 560px;
+  margin-bottom: 42px;
+}
+
+/* Double-Bezel Card Primitive */
+.bezel {
+  padding: 7px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.038);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.55s var(--ease-spring), border-color 0.4s;
+}
+.bezel-core {
+  background: linear-gradient(180deg, rgba(24, 19, 34, 0.96) 0%, rgba(15, 12, 22, 0.98) 100%);
+  border-radius: 23px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.8s var(--ease), transform 0.85s var(--ease-spring);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= HERO SPLIT ================= */
+.hero {
+  min-height: min(100dvh, 820px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+  padding-top: 112px;
+  padding-bottom: 72px;
+}
+.hero > * { min-width: 0; }
+.hero-h1 {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(24px, 4.6vw, 52px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+  overflow-wrap: break-word;
+}
+.hero-h1 .accent {
+  display: block;
+  background: linear-gradient(95deg, var(--gold-soft) 0%, var(--gold) 40%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero-lead {
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 30px;
+  max-width: 500px;
+}
+.hero-photo-wrap {
+  position: relative;
+}
+.hero-photo-core {
+  position: relative;
+  aspect-ratio: 4 / 4.3;
+}
+.hero-photo-core img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-photo-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 22px 20px;
+  background: linear-gradient(180deg, transparent 0%, rgba(7,6,11,0.88) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hero-badge-float {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 8, 16, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245, 184, 100, 0.45);
+  font-family: 'Unbounded', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+.hero-handwrite {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  color: #fff;
+  line-height: 1;
+}
+
+/* ================= SPOTIFY-STYLE RAP PLAYER ================= */
+.player-core {
+  padding: 20px 22px;
+}
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.player-cover {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(245,184,100,0.4);
+  position: relative;
+}
+.player-cover img { width: 100%; height: 100%; object-fit: cover; }
+.player-meta { flex: 1; min-width: 0; }
+.player-tag {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--pink);
+  margin-bottom: 3px;
+}
+.player-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.player-artist {
+  font-size: 13px;
+  color: var(--muted);
+}
+.play-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--pink) 100%);
+  color: #120B17;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(255, 59, 127, 0.38);
+  transition: transform 0.3s var(--ease-spring);
+}
+.play-btn:hover { transform: scale(1.06); }
+.play-btn:active { transform: scale(0.95); }
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold), var(--pink));
+  transition: width 0.15s linear;
+}
+.lyrics-toggle {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.03);
+  color: var(--gold-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.3s;
+}
+.lyrics-toggle:hover { background: rgba(255,255,255,0.06); }
+.lyrics-box {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s var(--ease), margin-top 0.4s;
+  font-size: 14px;
+  color: rgba(250,245,239,0.82);
+  line-height: 1.65;
+}
+.lyrics-box.open {
+  max-height: 680px;
+  overflow-y: auto;
+  margin-top: 14px;
+  padding-right: 6px;
+}
+.lyrics-box p { margin-bottom: 12px; }
+.lyrics-box .sec-lbl {
+  color: var(--pink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ================= ROUTE MAP & BENTO STATS ================= */
+.route-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+}
+.map-core {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+}
+.map-svg {
+  width: 100%;
+  height: auto;
+  margin: 12px 0;
+}
+.flight-path {
+  stroke-dasharray: 8 8;
+  animation: dashMove 18s linear infinite;
+}
+@keyframes dashMove {
+  to { stroke-dashoffset: -160; }
+}
+.pulse-ring {
+  transform-origin: center;
+  animation: pulseOut 2.4s ease-out infinite;
+}
+@keyframes pulseOut {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+.city-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+.city-box strong {
+  display: block;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+}
+.city-box span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.city-box.right { text-align: right; }
+
+.stats-stack {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 14px;
+}
+.stat-core {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.stat-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+  background: linear-gradient(95deg, var(--gold-soft), var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stat-lbl {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: right;
+  max-width: 170px;
+}
+
+/* ================= ENVELOPES BENTO GRID ================= */
+.envelopes-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+.env-card {
+  grid-column: span 6;
+  cursor: pointer;
+}
+.env-card.wide { grid-column: span 7; }
+.env-card.narrow { grid-column: span 5; }
+.env-card.third { grid-column: span 4; }
+.env-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(245, 184, 100, 0.42);
+}
+.env-core {
+  padding: 26px 24px 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 230px;
+}
+.env-core.has-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease-spring);
+}
+.env-card:hover .env-core.has-bg::before {
+  opacity: 0.34;
+  transform: scale(1.04);
+}
+.env-core.bg-laugh::before { background-image: url('./img/pol_sober.jpg'); }
+.env-core.bg-moments::before { background-image: url('./img/pol_lights.jpg'); }
+.env-core.bg-bonus::before { background-image: url('./img/pol_nature.jpg'); }
+.env-core > * { position: relative; z-index: 2; }
+
+.env-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.env-num {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold-soft);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(245,184,100,0.14);
+  border: 1px solid rgba(245,184,100,0.3);
+}
+.env-status {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+.env-status.ready {
+  background: rgba(255, 59, 127, 0.2);
+  color: #FF8BB3;
+  border: 1px solid rgba(255, 59, 127, 0.4);
+}
+.env-status.soon {
+  background: rgba(155, 92, 255, 0.16);
+  color: #C8A6FF;
+  border: 1px solid rgba(155, 92, 255, 0.35);
+}
+.env-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(16px, 2.2vw, 21px);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+.env-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.env-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+.env-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s var(--ease-spring), background 0.3s;
+}
+.env-card:hover .env-arrow {
+  transform: translate(2px, -2px);
+  background: linear-gradient(135deg, var(--gold), var(--pink));
+  color: #120B17;
+}
+
+/* ================= 3D POLAROID GALLERY ================= */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.pol-scene {
+  perspective: 1100px;
+  height: 350px;
+  cursor: pointer;
+}
+.pol-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.75s var(--ease-spring);
+}
+.pol-scene:nth-child(odd) .pol-card { transform: rotate(-1.5deg); }
+.pol-scene:nth-child(even) .pol-card { transform: rotate(1.4deg); }
+.pol-scene.flipped .pol-card { transform: rotateY(180deg) rotate(0deg) !important; }
+.pol-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 12px 12px 18px;
+  background: #FAF6F0;
+  color: #1A1422;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+.pol-img {
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #14101D;
+}
+.pol-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pol-cap {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.1;
+  color: #1F1629;
+}
+.pol-hint {
+  font-size: 11px;
+  text-align: center;
+  color: rgba(31, 22, 41, 0.5);
+  margin-top: 2px;
+  font-weight: 600;
+}
+.pol-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(155deg, #1C1429 0%, #100C18 100%);
+  color: var(--text);
+  border: 1px solid rgba(245, 184, 100, 0.38);
+  padding: 28px 24px;
+  justify-content: center;
+  text-align: center;
+}
+.pol-back .quote-mark {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 36px;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.pol-back p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(250, 245, 239, 0.9);
+  margin-bottom: 16px;
+}
+.pol-back .from {
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: var(--gold-soft);
+}
+
+/* ================= SCRATCH COUPONS ================= */
+.coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.coupon-core {
+  padding: 20px;
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+.coupon-under {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 14px 8px;
+  border: 1px dashed rgba(245, 184, 100, 0.42);
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 0%, rgba(255,59,127,0.16), transparent 70%);
+}
+.coupon-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.coupon-text {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.coupon-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+.scratch-canvas {
+  position: absolute;
+  inset: 14px;
+  width: calc(100% - 28px);
+  height: calc(100% - 28px);
+  border-radius: 18px;
+  cursor: grab;
+  touch-action: none;
+  z-index: 4;
+  transition: opacity 0.6s var(--ease);
+}
+.scratch-canvas.cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+.scratch-clear-btn {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.45);
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 5;
+  position: relative;
+}
+.scratch-clear-btn:hover { color: var(--gold-soft); }
+
+/* ================= HUG / ANTIGRUSTIN BUTTON ================= */
+.hug-core {
+  padding: 46px 28px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 59, 127, 0.22), transparent 58%),
+    linear-gradient(180deg, #181124 0%, #0E0A16 100%);
+}
+.hug-phrase {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(16px, 2.8vw, 24px);
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 680px;
+  margin: 0 auto 28px;
+  color: #FFF9F2;
+  transition: opacity 0.25s, transform 0.35s var(--ease-spring);
+}
+.hug-count {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hug-count strong { color: var(--gold-soft); font-family: 'Unbounded', sans-serif; }
+
+/* ================= MODAL (VIDEO / LETTER) ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(6, 4, 10, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-shell {
+  width: 100%;
+  max-width: 440px;
+  max-height: 92dvh;
+  padding: 7px;
+  border-radius: 30px;
+  background: linear-gradient(150deg, rgba(245,184,100,0.35), rgba(255,59,127,0.25));
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.45s var(--ease-spring);
+}
+.modal-backdrop.open .modal-shell { transform: translateY(0) scale(1); }
+.modal-core {
+  background: #120E1B;
+  border-radius: 23px;
+  padding: 20px;
+  max-height: calc(92dvh - 14px);
+  overflow-y: auto;
+  position: relative;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.modal-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.modal-video {
+  width: 100%;
+  max-height: 66dvh;
+  border-radius: 18px;
+  background: #000;
+  display: block;
+}
+.modal-letter {
+  padding: 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(245,184,100,0.22);
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(250,245,239,0.9);
+}
+.modal-letter ul {
+  margin: 12px 0 0 18px;
+}
+.modal-letter li { margin-bottom: 8px; }
+.modal-badge-soon {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(155, 92, 255, 0.16);
+  border: 1px solid rgba(155, 92, 255, 0.35);
+  font-size: 12px;
+  color: #D7BFFF;
+}
+
+footer {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px 20px 64px;
+  color: rgba(250, 245, 239, 0.48);
+  font-size: 13px;
+}
+footer strong { color: var(--gold-soft); }
+
+/* ================= MOBILE COLLAPSE (< 768px) ================= */
+@media (max-width: 860px) {
+  .hero {
+    min-height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 90px;
+    padding-bottom: 48px;
+    gap: 26px;
+  }
+  .route-grid { grid-template-columns: minmax(0, 1fr); }
+  .envelopes-grid { grid-template-columns: minmax(0, 1fr); }
+  .env-card, .env-card.wide, .env-card.narrow, .env-card.third { grid-column: span 1; }
+  .polaroid-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pol-scene:nth-child(odd) .pol-card,
+  .pol-scene:nth-child(even) .pol-card { transform: none; }
+  .coupons-grid { grid-template-columns: minmax(0, 1fr); }
+  section { padding: 56px 0; }
+  .island-links { display: none; }
+  .btn-cta { font-size: 11px; padding: 8px 8px 8px 18px; gap: 10px; }
+  .player-core { padding: 16px; }
+  .player-title { font-size: 13px; }
+  .eyebrow { font-size: 10px; letter-spacing: 0.12em; }
+  main { padding: 0 16px; }
+}
+</style>
+</head>
+<body class="locked">
+
+<div class="ambient"></div>
+<div class="grain"></div>
+<canvas id="confetti"></canvas>
+
+<!-- ========== VIP PARCEL SPLASH GATE ========== -->
+<div class="splash" id="splash">
+  <div class="parcel-shell">
+    <div class="parcel-core">
+      <div class="parcel-stamp">VIP-посылка · Без таможни · 35+</div>
+      <div class="parcel-route">
+        <span>ТОЛЬЯТТИ</span>
+        <span class="dot"></span>
+        <span>2 150 КМ</span>
+        <span class="dot"></span>
+        <span>ОЛЬШТЫН</span>
+      </div>
+      <h1 class="parcel-title">Катюша, тебе <span>35</span> — это только разгон!</h1>
+      <p class="parcel-desc">Мы не смогли передать посылку почтой, поэтому упаковали в эту страницу нашу банду, личный трек и секретные конверты из Тольятти.</p>
+      <button class="btn-cta" id="openParcelBtn">
+        <span>Вскрыть + включить трек</span>
+        <span class="btn-orb">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </button>
+      <button class="splash-mute" id="openSilentBtn">Открыть пока без звука</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FLOATING ISLAND NAV ========== -->
+<nav class="island-nav" aria-label="Навигация">
+  <span class="island-brand">КАТЯ · 35</span>
+  <div class="island-links">
+    <a href="#track">Трек</a>
+    <a href="#route">Маршрут</a>
+    <a href="#envelopes">Конверты</a>
+    <a href="#archive">Архив</a>
+    <a href="#coupons">Купоны</a>
+  </div>
+  <button class="mini-play" id="navPlayBtn" title="Включить/пауза трека">
+    <span class="eq"><i></i><i></i><i></i></span>
+    <span id="navPlayLabel">Трек</span>
+  </button>
+</nav>
+
+<main>
+  <!-- ========== 1. HERO + PERSONAL RAP PLAYER ========== -->
+  <section class="hero" id="track">
+    <div>
+      <div class="eyebrow">Спецдоставка · Тольятти — Ольштын</div>
+      <h1 class="hero-h1">
+        Огонь и свобода.
+        <span class="accent">С днём рождения, Катюша!</span>
+      </h1>
+      <p class="hero-lead">
+        От белых пижам до сноуборда, от танцев босиком в свете фар до твоей новой главы в Ольштыне Юрайском. Километры на карте — пустяк, когда есть мы.
+      </p>
+
+      <!-- Spotify-grade Track Player -->
+      <div class="bezel">
+        <div class="bezel-core player-core">
+          <div class="player-top">
+            <div class="player-cover">
+              <img src="./img/hero_girls.jpg" alt="Банда подруг">
+            </div>
+            <div class="player-meta">
+              <div class="player-tag">Личный трек · Премьера к 35-летию</div>
+              <div class="player-title">Тольятти — Ольштын</div>
+              <div class="player-artist">Твои девочки · Огонь и свобода</div>
+            </div>
+            <button class="play-btn" id="mainPlayBtn" aria-label="Play / Pause">
+              <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </div>
+          <div class="progress-row">
+            <span id="curTime">0:00</span>
+            <div class="progress-bar" id="progressBar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="durTime">3:09</span>
+          </div>
+          <button class="lyrics-toggle" id="lyricsBtn">
+            <span>Читать текст трека (со всеми пасхалками)</span>
+            <span id="lyricsArrow">↓</span>
+          </button>
+          <div class="lyrics-box" id="lyricsBox">
+            <p><span class="sec-lbl">Куплет 1</span>
+            От белых пижам до вершины на сноуборде —<br>
+            С тобой каждый вечер, как в лучшем кино на повторе.<br>
+            То смех до истерики на чьей-то кухне,<br>
+            Когда открывалось так сложно вино — и всё вокруг рухнет!<br>
+            «Ты пьяная?» — «Нет! Я вообще-то в порядке!» —<br>
+            А через пять минут уже танцы до звёзд без оглядки.<br>
+            Текила нас в жизни не свалит на лопатки,<br>
+            Поднимем ещё один тост — с тобой всё будет гладко!</p>
+            <p><span class="sec-lbl">Припев</span>
+            Это наша Катюша — огонь и свобода,<br>
+            Тебе тридцать пять, и это только разгон!<br>
+            Ты главная искра в любую погоду,<br>
+            Лови наш привет сквозь любой телефон!<br>
+            От Волги до старого замка в Ольштыне<br>
+            Летит этот бит, обгоняя ветра:<br>
+            Катюша, сияй, оставайся красивой,<br>
+            Девчонки с тобой, и так будет всегда!</p>
+            <p><span class="sec-lbl">Куплет 2</span>
+            Один на компанию длинный коктейль,<br>
+            В машине с мороженым летний угар — и пофиг на цель!<br>
+            Караоке до хрипа, водичка с собою,<br>
+            И танцы босыми в свете ночных фар под луною.<br>
+            Попрощавшись с «Мечтой» на родных берегах,<br>
+            Ты в Ольштын улетела — за новой мечтой в облаках!<br>
+            Там нашла и любовь, и уют, и свой дом,<br>
+            Но осталась всё той же, безумно родной, с тем же огнём!</p>
+            <p><span class="sec-lbl">Бридж</span>
+            Пусть мы на экране, пусть делят границы,<br>
+            Но сердцу не скажешь про тысячи миль.<br>
+            Мы ждём нашей встречи, чтоб снова влюбиться<br>
+            В наш шумный, родной, сумасшедший наш стиль.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="bezel">
+        <div class="bezel-core hero-photo-core">
+          <img src="./img/hero_girls.jpg" alt="Катюша и подруги">
+          <div class="hero-badge-float">35 · ТОЛЬКО РАЗГОН</div>
+          <div class="hero-photo-overlay">
+            <div class="hero-handwrite">Наша банда — навсегда ♥</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2. LIVE ROUTE MAP & BENTO METRICS ========== -->
+  <section id="route" class="reveal">
+    <div class="eyebrow">География нашей дружбы</div>
+    <h2 class="sec-title">Две точки на карте, <em>один вайб</em></h2>
+    <p class="sec-sub">Между Жигулями и скалами Юры больше двух тысяч километров, но наш чат и наши истории работают без роуминга.</p>
+
+    <div class="route-grid">
+      <div class="bezel">
+        <div class="bezel-core map-core">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--gold-soft);font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">
+            <span>Прямой рейс любви</span>
+            <span>53.50°N → 50.75°N</span>
+          </div>
+          <svg class="map-svg" viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="arcGrad" x1="60" y1="120" x2="540" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F5B864"/>
+                <stop offset="50%" stop-color="#FF3B7F"/>
+                <stop offset="100%" stop-color="#FFD9A0"/>
+              </linearGradient>
+            </defs>
+            <!-- Subtle decorative grid lines -->
+            <line x1="20" y1="140" x2="580" y2="140" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="20" y1="90" x2="580" y2="90" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="20" y1="40" x2="580" y2="40" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <!-- Animated flight arc -->
+            <path id="flightArc" d="M 68 128 Q 300 6 532 118" stroke="url(#arcGrad)" stroke-width="3" stroke-linecap="round" class="flight-path"/>
+            <!-- Moving glowing spark along arc -->
+            <circle r="6" fill="#FFD9A0">
+              <animateMotion dur="4.2s" repeatCount="indefinite" path="M 68 128 Q 300 6 532 118"/>
+            </circle>
+            <!-- Origin Tolyatti -->
+            <circle cx="68" cy="128" r="14" stroke="#F5B864" stroke-opacity="0.45" stroke-width="1.5" class="pulse-ring"/>
+            <circle cx="68" cy="128" r="7" fill="#F5B864"/>
+            <!-- Destination Olsztyn Jurajski -->
+            <circle cx="532" cy="118" r="14" stroke="#FF3B7F" stroke-opacity="0.55" stroke-width="1.5" class="pulse-ring"/>
+            <circle cx="532" cy="118" r="7" fill="#FF3B7F"/>
+          </svg>
+          <div class="city-row">
+            <div class="city-box">
+              <strong>Тольятти</strong>
+              <span>Волга · Жигули · ЖК «Мечта»</span>
+            </div>
+            <div class="city-box right">
+              <strong>Ольштын Юрайский</strong>
+              <span>Скалы Юры · Старый замок · Польша</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-stack">
+        <div class="bezel">
+          <div class="bezel-core stat-core">
+            <div class="stat-num">2 150 км</div>
+            <div class="stat-lbl">по прямой от Волги до замка</div>
+          </div>
+        </div>
+        <div class="bezel">
+          <div class="bezel-core stat-core">
+            <div class="stat-num">2 часа</div>
+            <div class="stat-lbl">разницы — вообще не повод не созвониться</div>
+          </div>
+        </div>
+        <div class="bezel">
+          <div class="bezel-core stat-core">
+            <div class="stat-num">0 см</div>
+            <div class="stat-lbl">дистанции между нами в душе</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3. VIDEO ENVELOPES "OPEN WHEN..." ========== -->
+  <section id="envelopes" class="reveal">
+    <div class="eyebrow">Шкатулка эмоций · Секретные видео</div>
+    <h2 class="sec-title">Конверты <em>«Открой, когда…»</em></h2>
+    <p class="sec-sub">Нажимай на любой конверт под настроение — фоновый трек сам встанет на паузу, чтобы ты услышала наши голоса и смех.</p>
+
+    <div class="envelopes-grid">
+      <!-- 01 LAUGH (READY) -->
+      <div class="bezel env-card wide" data-env="laugh">
+        <div class="bezel-core env-core has-bg bg-laugh">
+          <div class="env-top">
+            <span class="env-num">КОНВЕРТ 01</span>
+            <span class="env-status ready">Видео · 1:23</span>
+          </div>
+          <div>
+            <h3 class="env-title">Когда нужен срочный повод посмеяться</h3>
+            <p class="env-desc">12 легендарных архивных кадров без цензуры: вино на кухне, аналитика про текилу, «Ты пьяная? — Нет!» и караоке.</p>
+          </div>
+          <div class="env-foot">
+            <span>Открыть конверт</span>
+            <span class="env-arrow">▶</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 MOMENTS (READY) -->
+      <div class="bezel env-card narrow" data-env="moments">
+        <div class="bezel-core env-core has-bg bg-moments">
+          <div class="env-top">
+            <span class="env-num">КОНВЕРТ 02</span>
+            <span class="env-status ready">Видео · 1:36</span>
+          </div>
+          <div>
+            <h3 class="env-title">Когда скучаешь по нашим моментам</h3>
+            <p class="env-desc">Пижамы, сноуборд, танцы в свете фар, гигантский коктейль и самый тёплый Новый год вместе.</p>
+          </div>
+          <div class="env-foot">
+            <span>Открыть конверт</span>
+            <span class="env-arrow">▶</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 SAD DAY (COMING TOMORROW - WITH WARM LETTER PREVIEW) -->
+      <div class="bezel env-card third" data-env="sad">
+        <div class="bezel-core env-core">
+          <div class="env-top">
+            <span class="env-num">КОНВЕРТ 03</span>
+            <span class="env-status soon">Видео в пути</span>
+          </div>
+          <div>
+            <h3 class="env-title">Когда день не задался или накрыла грусть</h3>
+            <p class="env-desc">Круглосуточная служба экстренной поддержки из Тольятти от всех 5 подруг.</p>
+          </div>
+          <div class="env-foot">
+            <span>Открыть записку</span>
+            <span class="env-arrow">↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 COMPLIMENT (COMING TOMORROW) -->
+      <div class="bezel env-card third" data-env="compliment">
+        <div class="bezel-core env-core">
+          <div class="env-top">
+            <span class="env-num">КОНВЕРТ 04</span>
+            <span class="env-status soon">Видео в пути</span>
+          </div>
+          <div>
+            <h3 class="env-title">Когда нужен срочный комплимент</h3>
+            <p class="env-desc">Выключаем самокритику и слушаем 5 железных фактов о том, какая ты шикарная.</p>
+          </div>
+          <div class="env-foot">
+            <span>Открыть факты</span>
+            <span class="env-arrow">↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 MEET AGAIN (COMING TOMORROW) -->
+      <div class="bezel env-card third" data-env="meet">
+        <div class="bezel-core env-core">
+          <div class="env-top">
+            <span class="env-num">КОНВЕРТ 05</span>
+            <span class="env-status soon">Видео в пути</span>
+          </div>
+          <div>
+            <h3 class="env-title">Когда думаешь: ну когда же мы увидимся?</h3>
+            <p class="env-desc">Прямой рейс бумажных самолётиков Тольятти → Ольштын Юрайский.</p>
+          </div>
+          <div class="env-foot">
+            <span>Открыть билет</span>
+            <span class="env-arrow">↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 BONUS VIBE (READY!) -->
+      <div class="bezel env-card" style="grid-column: 1 / -1;" data-env="bonus">
+        <div class="bezel-core env-core has-bg bg-bonus" style="min-height:175px;">
+          <div class="env-top">
+            <span class="env-num">БОНУС · 06</span>
+            <span class="env-status ready">Живой бэкстейдж · 0:06</span>
+          </div>
+          <div>
+            <h3 class="env-title">Когда просто хочется улыбнуться за 5 секунд</h3>
+            <p class="env-desc">Очки надели, музыку погромче — и пусть весь мир подождёт.</p>
+          </div>
+          <div class="env-foot">
+            <span>Включить вайб</span>
+            <span class="env-arrow">▶</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 4. 3D POLAROID ARCHIVE ========== -->
+  <section id="archive" class="reveal">
+    <div class="eyebrow">Нажми на фото — оно перевернётся</div>
+    <h2 class="sec-title">Архив <em>без цензуры</em></h2>
+    <p class="sec-sub">Шесть кадров, в которых вся наша сумасшедшая, шумная и невероятно родная история. Тапни на любую карточку!</p>
+
+    <div class="polaroid-grid">
+      <div class="pol-scene" onclick="this.classList.toggle('flipped')">
+        <div class="pol-card">
+          <div class="pol-face">
+            <div class="pol-img"><img src="./img/hero_girls.jpg" alt="Банда в сборе"></div>
+            <div class="pol-cap">Банда в сборе</div>
+            <div class="pol-hint">нажми, чтобы перевернуть ↻</div>
+          </div>
+          <div class="pol-face pol-back">
+            <div class="quote-mark">“</div>
+            <p>Сколько бы границ нас ни делило, на этом фото — наш главный состав. Ты всегда в центре нашего кадра, Катюш!</p>
+            <div class="from">Твои девчонки ♥</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pol-scene" onclick="this.classList.toggle('flipped')">
+        <div class="pol-card">
+          <div class="pol-face">
+            <div class="pol-img"><img src="./img/pol_nature.jpg" alt="Очки и солнце"></div>
+            <div class="pol-cap">Очки надели — проблемы исчезли</div>
+            <div class="pol-hint">нажми, чтобы перевернуть ↻</div>
+          </div>
+          <div class="pol-face pol-back">
+            <div class="quote-mark">“</div>
+            <p>Официальное настроение на твои 35: надеваешь солнцезащитные очки, улыбаешься и идёшь покорять этот год!</p>
+            <div class="from">С любовью из Тольятти</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pol-scene" onclick="this.classList.toggle('flipped')">
+        <div class="pol-card">
+          <div class="pol-face">
+            <div class="pol-img"><img src="./img/pol_table.jpg" alt="Застолье"></div>
+            <div class="pol-cap">Налей вино — и всё наладится</div>
+            <div class="pol-hint">нажми, чтобы перевернуть ↻</div>
+          </div>
+          <div class="pol-face pol-back">
+            <div class="quote-mark">“</div>
+            <p>Наши легендарные застолья, смех до слёз и вечное правило: твоё место за столом всегда остаётся за тобой!</p>
+            <div class="from">Ждём за общим столом</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pol-scene" onclick="this.classList.toggle('flipped')">
+        <div class="pol-card">
+          <div class="pol-face">
+            <div class="pol-img"><img src="./img/pol_lights.jpg" alt="Танцы в свете фар"></div>
+            <div class="pol-cap">Танцы босиком в свете фар</div>
+            <div class="pol-hint">нажми, чтобы перевернуть ↻</div>
+          </div>
+          <div class="pol-face pol-back">
+            <div class="quote-mark">“</div>
+            <p>Вот за это мы тебя и обожаем — с тобой обычная ночь превращается в сцену из кино, которую помнишь всю жизнь.</p>
+            <div class="from">Огонь и свобода ✨</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pol-scene" onclick="this.classList.toggle('flipped')">
+        <div class="pol-card">
+          <div class="pol-face">
+            <div class="pol-img"><img src="./img/pol_sober.jpg" alt="Ты пьяная?"></div>
+            <div class="pol-cap">«Ты пьяная?» — «Я? Нет!»</div>
+            <div class="pol-hint">нажми, чтобы перевернуть ↻</div>
+          </div>
+          <div class="pol-face pol-back">
+            <div class="quote-mark">“</div>
+            <p>Кадр ровно за пять минут до легендарных танцев. Никогда не теряй этот свой драйв и умение зажечь любую ночь!</p>
+            <div class="from">Хроники без цензуры 😂</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pol-scene" onclick="this.classList.toggle('flipped')">
+        <div class="pol-card">
+          <div class="pol-face">
+            <div class="pol-img"><img src="./img/pol_newyear.jpg" alt="Новый год"></div>
+            <div class="pol-cap">Вместе — всегда громче всех</div>
+            <div class="pol-hint">нажми, чтобы перевернуть ↻</div>
+          </div>
+          <div class="pol-face pol-back">
+            <div class="quote-mark">“</div>
+            <p>Пусть в твоём доме в Ольштыне всегда будет так же шумно, тепло и счастливо — а мы скоро приедем проверять!</p>
+            <div class="from">Тольятти ♥ Ольштын</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 5. SCRATCH COUPONS ========== -->
+  <section id="coupons" class="reveal">
+    <div class="eyebrow">Сотри золотой слой пальцем</div>
+    <h2 class="sec-title">Твои VIP-купоны <em>на 35-й год</em></h2>
+    <p class="sec-sub">Действуют бессрочно, принимаются в любом часовом поясе, обмену не подлежат — просто потри экран!</p>
+
+    <div class="coupons-grid">
+      <div class="bezel">
+        <div class="bezel-core coupon-core">
+          <div class="coupon-under">
+            <div class="coupon-kicker">VIP-Купон №01</div>
+            <div class="coupon-text">Экстренный созвон с бокалом в любое время</div>
+            <div class="coupon-note">Даже если в Тольятти 3 ночи — берём трубку и наливаем</div>
+          </div>
+          <canvas class="scratch-canvas" data-label="СОТРИ МЕНЯ · №01"></canvas>
+          <button class="scratch-clear-btn">Стереть одним кликом</button>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="bezel-core coupon-core">
+          <div class="coupon-under">
+            <div class="coupon-kicker">VIP-Купон №02</div>
+            <div class="coupon-text">Полный иммунитет в любом споре</div>
+            <div class="coupon-note">Мы всегда на твоей стороне, даже не спрашивая подробностей</div>
+          </div>
+          <canvas class="scratch-canvas" data-label="СОТРИ МЕНЯ · №02"></canvas>
+          <button class="scratch-clear-btn">Стереть одним кликом</button>
+        </div>
+      </div>
+
+      <div class="bezel">
+        <div class="bezel-core coupon-core">
+          <div class="coupon-under">
+            <div class="coupon-kicker">VIP-Купон №03</div>
+            <div class="coupon-text">10 минут обнимашек без единого слова</div>
+            <div class="coupon-note">Активируется в день нашей встречи — у замка в Ольштыне или на Волге</div>
+          </div>
+          <canvas class="scratch-canvas" data-label="СОТРИ МЕНЯ · №03"></canvas>
+          <button class="scratch-clear-btn">Стереть одним кликом</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 6. HUG / ANTIGRUSTIN BUTTON ========== -->
+  <section class="reveal">
+    <div class="bezel">
+      <div class="bezel-core hug-core">
+        <div class="eyebrow">Кнопка срочного антигрустина</div>
+        <div class="hug-phrase" id="hugPhrase">Нажми на кнопку, когда захочется дозу любви из Тольятти ✨</div>
+        <button class="btn-cta" id="hugBtn">
+          <span>Получить обнимашку через 2 150 км</span>
+          <span class="btn-orb">♥</span>
+        </button>
+        <div class="hug-count">Отправлено обнимашек в Ольштын: <strong id="hugCounter">35</strong></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Сделано с безумной любовью в <strong>Тольятти</strong> специально для <strong>Катюши</strong> в <strong>Ольштыне Юрайском</strong> · 35 — это только разгон ♥
+</footer>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal-shell">
+    <div class="modal-core">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Конверт</div>
+        <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden audio element (inlined in preview, local file on Netlify, no CORS block) -->
+<audio id="bgAudio" preload="auto" src="./audio/track.mp3"></audio>
+
+<script>
+const IS_PREVIEW = false;
+
+/* ========== AUDIO CONTROLLER (SMART PAUSE FOR VIDEOS) ========== */
+const audio = document.getElementById('bgAudio');
+const mainPlayBtn = document.getElementById('mainPlayBtn');
+const navPlayBtn = document.getElementById('navPlayBtn');
+const navPlayLabel = document.getElementById('navPlayLabel');
+const playIcon = document.getElementById('playIcon');
+const progressBar = document.getElementById('progressBar');
+const progressFill = document.getElementById('progressFill');
+const curTimeEl = document.getElementById('curTime');
+const durTimeEl = document.getElementById('durTime');
+
+let wasPlayingBeforeModal = false;
+
+function fmtTime(s) {
+  if (!isFinite(s)) return '0:00';
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ':' + (sec < 10 ? '0' : '') + sec;
+}
+
+function syncPlayUI() {
+  const playing = !audio.paused;
+  navPlayBtn.classList.toggle('playing', playing);
+  navPlayLabel.textContent = playing ? 'Играет' : 'Трек';
+  playIcon.innerHTML = playing
+    ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+    : '<polygon points="6 4 20 12 6 20 6 4"/>';
+}
+
+function toggleAudio() {
+  if (audio.paused) {
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
+}
+
+mainPlayBtn.addEventListener('click', toggleAudio);
+navPlayBtn.addEventListener('click', toggleAudio);
+audio.addEventListener('play', syncPlayUI);
+audio.addEventListener('pause', syncPlayUI);
+audio.addEventListener('ended', syncPlayUI);
+audio.addEventListener('loadedmetadata', () => {
+  durTimeEl.textContent = fmtTime(audio.duration);
+});
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration) return;
+  const pct = (audio.currentTime / audio.duration) * 100;
+  progressFill.style.width = pct + '%';
+  curTimeEl.textContent = fmtTime(audio.currentTime);
+});
+progressBar.addEventListener('click', (e) => {
+  const rect = progressBar.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  if (audio.duration) audio.currentTime = ratio * audio.duration;
+});
+
+/* Lyrics toggle */
+const lyricsBtn = document.getElementById('lyricsBtn');
+const lyricsBox = document.getElementById('lyricsBox');
+const lyricsArrow = document.getElementById('lyricsArrow');
+lyricsBtn.addEventListener('click', () => {
+  const open = lyricsBox.classList.toggle('open');
+  lyricsArrow.textContent = open ? '↑' : '↓';
+});
+
+/* ========== CONFETTI ENGINE ========== */
+const cCanvas = document.getElementById('confetti');
+const cCtx = cCanvas.getContext('2d');
+let particles = [];
+function resizeConfetti() {
+  cCanvas.width = window.innerWidth;
+  cCanvas.height = window.innerHeight;
+}
+resizeConfetti();
+window.addEventListener('resize', resizeConfetti);
+
+function burstConfetti(count = 90, originY = 0.45) {
+  const colors = ['#F5B864', '#FFD9A0', '#FF3B7F', '#9B5CFF', '#FFFFFF'];
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 3 + Math.random() * 9;
+    particles.push({
+      x: window.innerWidth * (0.25 + Math.random() * 0.5),
+      y: window.innerHeight * originY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 4,
+      size: 4 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      vrot: (Math.random() - 0.5) * 12,
+      life: 1
+    });
+  }
+  if (!animatingConfetti) runConfetti();
+}
+
+let animatingConfetti = false;
+function runConfetti() {
+  animatingConfetti = true;
+  cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.22;
+    p.rot += p.vrot;
+    p.life -= 0.013;
+    cCtx.save();
+    cCtx.globalAlpha = Math.max(0, p.life);
+    cCtx.translate(p.x, p.y);
+    cCtx.rotate(p.rot * Math.PI / 180);
+    cCtx.fillStyle = p.color;
+    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+    cCtx.restore();
+  });
+  particles = particles.filter(p => p.life > 0);
+  if (particles.length > 0) {
+    requestAnimationFrame(runConfetti);
+  } else {
+    animatingConfetti = false;
+  }
+}
+
+/* ========== SPLASH GATE OPEN ========== */
+const splash = document.getElementById('splash');
+function openSite(playTrack) {
+  splash.classList.add('opened');
+  document.body.classList.remove('locked');
+  burstConfetti(110, 0.5);
+  if (playTrack) {
+    audio.play().catch(() => {});
+  }
+  setTimeout(initScratchCanvases, 400);
+}
+document.getElementById('openParcelBtn').addEventListener('click', () => openSite(true));
+document.getElementById('openSilentBtn').addEventListener('click', () => openSite(false));
+
+/* ========== ENVELOPES MODAL ========== */
+const ENVELOPES = {
+  laugh: {
+    title: 'Когда нужен срочный повод посмеяться',
+    type: 'video',
+    src: './videos/laugh.mp4',
+    poster: './img/poster_laugh.jpg',
+    previewNote: 'Полное видео (1:23, 12 моментов) уже вшито в готовый архив сайта katya_35_site_netlify.zip! А в этом чате вы уже смотрели его карточкой kogda_nuzhen_povod_posmeyatsya.mp4.'
+  },
+  moments: {
+    title: 'Когда скучаешь по нашим моментам',
+    type: 'video',
+    src: './videos/posidelki.mp4',
+    poster: './img/poster_moments.jpg',
+    previewNote: 'Полное видео (1:36, 14 моментов) уже вшито в архив сайта katya_35_site_netlify.zip! А в чате оно лежит карточкой kogda_skuchaesh_po_posidelkam.mp4.'
+  },
+  bonus: {
+    title: '5 секунд чистого вайба',
+    type: 'video',
+    src: './videos/backstage.mp4',
+    poster: './img/pol_nature.jpg',
+    previewNote: 'Это короткое видео с 5 девочками на природе уже вшито в архив сайта katya_35_site_netlify.zip!'
+  },
+  sad: {
+    title: 'Когда день не задался или накрыла грусть',
+    type: 'letter',
+    html: '<div class="modal-letter"><p><strong>Стоп. Выдыхай.</strong> Ты дозвонилась в круглосуточную службу поддержки из Тольятти.</p><p style="margin-top:10px;">Сегодня ничего не нужно героически тащить. Хочется под плед и тупой сериал — официально разрешаем. Ты невероятно смелая и сильная, а между нами ровно один звонок. Обнимаем крепко-крепко!</p><div class="modal-badge-soon">🎬 Завтра сюда вставим готовое видео от всех 5 подруг!</div></div>'
+  },
+  compliment: {
+    title: 'Когда нужен срочный комплимент',
+    type: 'letter',
+    html: '<div class="modal-letter"><p><strong>Выключаем самокритику и слушаем факты:</strong></p><ul><li>Ты невероятно красивая — вообще всегда, даже с растрёпанными волосами дома.</li><li>Рядом с тобой людям становится тепло и легко — у тебя редкая живая энергия.</li><li>Ты гораздо сильнее и круче, чем сама о себе думаешь.</li><li>Ты — наш человек на миллион. Выпрями спину и улыбнись!</li></ul><div class="modal-badge-soon">🎬 Завтра сюда вставим видео-комплимент от всех 5 подруг!</div></div>'
+  },
+  meet: {
+    title: 'Когда думаешь: ну когда же мы увидимся?',
+    type: 'letter',
+    html: '<div class="modal-letter"><p><strong>Прямой рейс: Тольятти ✈ Ольштын Юрайский</strong></p><p style="margin-top:10px;">Мы пока не знаем точную дату, но точно знаем, КАК это будет: сначала обнимашки минут на десять без единого слова, потом три часа перебивать друг друга — у тебя рядом с замком или снова у нас на Волге. Это не «может быть», это «точно, просто чуть позже»!</p><div class="modal-badge-soon">🎬 Завтра сюда вставим видео с бумажными самолётиками от 5 подруг!</div></div>'
+  }
+};
+
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+
+function openEnvelope(key) {
+  const data = ENVELOPES[key];
+  if (!data) return;
+  modalTitle.textContent = data.title;
+  if (data.type === 'video') {
+    wasPlayingBeforeModal = !audio.paused;
+    if (wasPlayingBeforeModal) audio.pause();
+    if (IS_PREVIEW) {
+      modalBody.innerHTML =
+        `<img src="${data.poster}" style="width:100%;max-height:52dvh;object-fit:cover;border-radius:18px;margin-bottom:14px;display:block;">` +
+        `<div class="modal-letter"><p>${data.previewNote}</p></div>`;
+    } else {
+      modalBody.innerHTML =
+        `<video class="modal-video" controls playsinline autoplay poster="${data.poster}" src="${data.src}"></video>`;
+    }
+  } else {
+    wasPlayingBeforeModal = false;
+    modalBody.innerHTML = data.html;
+  }
+  modal.classList.add('open');
+}
+
+function closeModal() {
+  modal.classList.remove('open');
+  const vid = modalBody.querySelector('video');
+  if (vid) { vid.pause(); vid.src = ''; }
+  modalBody.innerHTML = '';
+  if (wasPlayingBeforeModal) {
+    audio.play().catch(() => {});
+    wasPlayingBeforeModal = false;
+  }
+}
+
+document.querySelectorAll('.env-card').forEach(card => {
+  card.addEventListener('click', () => openEnvelope(card.dataset.env));
+});
+document.getElementById('modalClose').addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+/* ========== SCRATCH-OFF COUPONS ========== */
+function initScratchCanvases() {
+  document.querySelectorAll('.scratch-canvas').forEach(canvas => {
+    if (canvas.dataset.inited) return;
+    canvas.dataset.inited = '1';
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvas.width = rect.width * 2;
+    canvas.height = rect.height * 2;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(2, 2);
+
+    // Metallic gold foil texture
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, '#E8A854');
+    grad.addColorStop(0.45, '#FFD99E');
+    grad.addColorStop(0.75, '#D99443');
+    grad.addColorStop(1, '#F6C073');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Diagonal subtle shimmer stripes
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 10;
+    for (let x = -rect.height; x < rect.width + rect.height; x += 28) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + rect.height, rect.height);
+      ctx.stroke();
+    }
+
+    // Text prompt on foil
+    ctx.fillStyle = '#201326';
+    ctx.font = '800 13px Unbounded, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(canvas.dataset.label || 'СОТРИ МЕНЯ', rect.width / 2, rect.height / 2 - 8);
+    ctx.font = '600 12px Manrope, sans-serif';
+    ctx.fillStyle = 'rgba(32,19,38,0.72)';
+    ctx.fillText('потри пальцем или мышкой', rect.width / 2, rect.height / 2 + 16);
+
+    let drawing = false;
+    let strokes = 0;
+
+    function scratchAt(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      const x = clientX - r.left;
+      const y = clientY - r.top;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+      strokes++;
+      if (strokes > 28 && !canvas.classList.contains('cleared')) {
+        canvas.classList.add('cleared');
+        burstConfetti(35, 0.6);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      scratchAt(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (drawing) scratchAt(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('pointerup', () => { drawing = false; });
+
+    const clearBtn = canvas.parentElement.querySelector('.scratch-clear-btn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        canvas.classList.add('cleared');
+        clearBtn.style.visibility = 'hidden';
+        burstConfetti(35, 0.6);
+      });
+    }
+  });
+}
+
+/* ========== HUG / ANTIGRUSTIN BUTTON ========== */
+const HUGS = [
+  'Катюша, 35 — это вообще только разгон! Сияй так, чтобы из Тольятти было видно ✨',
+  'Официально подтверждено: ни одна текила не способна уложить нашу банду на лопатки 😂',
+  'Попрощалась с «Мечтой» на Волге — построила новую мечту у старого замка. Гордимся тобой безумно!',
+  '«Ты пьяная?» — «Я? Нет!» — наш вечный девиз перед лучшими вечеринками 🔥',
+  'Напоминание дня: водный баланс важен, но баланс обнимашек от подруг важнее 💧♥',
+  '2 150 км на карте вообще ничего не решают, пока мы на связи сквозь любой телефон!',
+  'У Польши просто не было шансов, когда туда прилетела такая красотка!',
+  'Если день пошёл не по плану — просто включи наш трек на полную и вспомни танцы в свете фар 🪩',
+  'Твоё место за нашим общим столом забронировано пожизненно (с вином и роллами!).',
+  'Королева Ольштынского замка, посылаем срочный воздушный поцелуй прямо с берегов Волги 😘'
+];
+let hugIdx = 0;
+let hugTotal = 35;
+const hugPhraseEl = document.getElementById('hugPhrase');
+const hugCounterEl = document.getElementById('hugCounter');
+document.getElementById('hugBtn').addEventListener('click', () => {
+  hugPhraseEl.style.opacity = '0';
+  hugPhraseEl.style.transform = 'translateY(8px)';
+  setTimeout(() => {
+    hugPhraseEl.textContent = HUGS[hugIdx % HUGS.length];
+    hugIdx++;
+    hugTotal++;
+    hugCounterEl.textContent = hugTotal;
+    hugPhraseEl.style.opacity = '1';
+    hugPhraseEl.style.transform = 'translateY(0)';
+  }, 180);
+  burstConfetti(45, 0.72);
+});
+
+/* ========== INTERSECTION OBSERVER REVEAL ========== */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      en.target.classList.add('visible');
+      io.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* Ensure scratch canvases initialize if someone opens without splash */
+window.addEventListener('load', () => setTimeout(initScratchCanvases, 600));
+</script>
+</body>
+</html>
