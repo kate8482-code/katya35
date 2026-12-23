@@ -1080,6 +1080,17 @@ footer {
   font-size: 13px;
 }
 footer strong { color: var(--gold-soft); }
+.footer-motto {
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(18px, 3.4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin-bottom: 18px;
+  background: linear-gradient(95deg, var(--gold-soft) 0%, var(--gold) 45%, var(--pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
 /* ================= MOBILE COLLAPSE (< 768px) ================= */
 @media (max-width: 860px) {
@@ -1533,6 +1544,7 @@ footer strong { color: var(--gold-soft); }
 </main>
 
 <footer>
+  <div class="footer-motto">Грустить можно — плакать нельзя!</div>
   Сделано с безумной любовью в <strong>Тольятти</strong> специально для <strong>Катюши</strong> в <strong>Ольштыне</strong> · 35 — это только разгон ♥
 </footer>
 
