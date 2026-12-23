@@ -1514,6 +1514,17 @@ footer strong { color: var(--gold-soft); }
 <script>
 const IS_PREVIEW = false;
 
+/* Always start cleanly from the top on open/reload (prevent browser scroll restore) */
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+if (window.location.hash) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+document.documentElement.scrollTop = 0;
+document.body.scrollTop = 0;
+
 /* ========== AUDIO CONTROLLER (SMART PAUSE FOR VIDEOS) ========== */
 const audio = document.getElementById('bgAudio');
 const mainPlayBtn = document.getElementById('mainPlayBtn');
@@ -1715,15 +1726,25 @@ function runConfetti() {
 
 /* ========== SPLASH GATE OPEN ========== */
 const splash = document.getElementById('splash');
+function scrollToTopInstant() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
 function openSite(playTrack) {
-  splash.classList.add('opened');
   document.body.classList.remove('locked');
+  scrollToTopInstant();
+  requestAnimationFrame(scrollToTopInstant);
+  splash.classList.add('opened');
   burstConfetti(110, 0.5);
   if (playTrack) {
     audio.play().catch(() => {});
   }
   setTimeout(initScratchCanvases, 400);
 }
+window.addEventListener('pageshow', () => {
+  if (!splash.classList.contains('opened')) scrollToTopInstant();
+});
 document.getElementById('openParcelBtn').addEventListener('click', () => openSite(true));
 document.getElementById('openSilentBtn').addEventListener('click', () => openSite(false));
 
