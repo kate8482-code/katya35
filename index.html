@@ -690,6 +690,7 @@ section {
 }
 .env-core.bg-laugh::before { background-image: url('./img/pol_sober.jpg'); }
 .env-core.bg-moments::before { background-image: url('./img/pol_lights.jpg'); }
+.env-core.bg-city::before { background-image: url('./img/poster_city.jpg'); }
 .env-core.bg-bonus::before { background-image: url('./img/pol_nature.jpg'); }
 .env-core > * { position: relative; z-index: 2; }
 
@@ -1356,11 +1357,29 @@ footer strong { color: var(--gold-soft); }
         </div>
       </div>
 
-      <!-- 03 SAD DAY (COMING TOMORROW - WITH WARM LETTER PREVIEW) -->
+      <!-- 03 CITY TOLYATTI (READY!) -->
+      <div class="bezel env-card" style="grid-column: 1 / -1;" data-env="city">
+        <div class="bezel-core env-core has-bg bg-city" style="min-height:200px;">
+          <div class="env-top">
+            <span class="env-num">КОНВЕРТ 03</span>
+            <span class="env-status ready">Видео + песня · 2:25</span>
+          </div>
+          <div>
+            <h3 class="env-title">Когда заскучаешь по родному городу</h3>
+            <p class="env-desc">Наш Тольятти, Волга, летние пляжи, закаты над Жигулями, прогулки по набережной и тёплая песня про то, что всё это навсегда в твоём сердце.</p>
+          </div>
+          <div class="env-foot">
+            <span>Открыть конверт</span>
+            <span class="env-arrow">▶</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 SAD DAY (COMING TOMORROW - WITH WARM LETTER PREVIEW) -->
       <div class="bezel env-card third" data-env="sad">
         <div class="bezel-core env-core">
           <div class="env-top">
-            <span class="env-num">КОНВЕРТ 03</span>
+            <span class="env-num">КОНВЕРТ 04</span>
             <span class="env-status soon">Видео в пути</span>
           </div>
           <div>
@@ -1374,11 +1393,11 @@ footer strong { color: var(--gold-soft); }
         </div>
       </div>
 
-      <!-- 04 COMPLIMENT (COMING TOMORROW) -->
+      <!-- 05 COMPLIMENT (COMING TOMORROW) -->
       <div class="bezel env-card third" data-env="compliment">
         <div class="bezel-core env-core">
           <div class="env-top">
-            <span class="env-num">КОНВЕРТ 04</span>
+            <span class="env-num">КОНВЕРТ 05</span>
             <span class="env-status soon">Видео в пути</span>
           </div>
           <div>
@@ -1392,11 +1411,11 @@ footer strong { color: var(--gold-soft); }
         </div>
       </div>
 
-      <!-- 05 MEET AGAIN (COMING TOMORROW) -->
+      <!-- 06 MEET AGAIN (COMING TOMORROW) -->
       <div class="bezel env-card third" data-env="meet">
         <div class="bezel-core env-core">
           <div class="env-top">
-            <span class="env-num">КОНВЕРТ 05</span>
+            <span class="env-num">КОНВЕРТ 06</span>
             <span class="env-status soon">Видео в пути</span>
           </div>
           <div>
@@ -1410,11 +1429,11 @@ footer strong { color: var(--gold-soft); }
         </div>
       </div>
 
-      <!-- 06 BONUS VIBE (READY!) -->
+      <!-- 07 BONUS VIBE (READY!) -->
       <div class="bezel env-card" style="grid-column: 1 / -1;" data-env="bonus">
         <div class="bezel-core env-core has-bg bg-bonus" style="min-height:175px;">
           <div class="env-top">
-            <span class="env-num">БОНУС · 06</span>
+            <span class="env-num">БОНУС · 07</span>
             <span class="env-status ready">Живой бэкстейдж · 0:06</span>
           </div>
           <div>
@@ -1763,6 +1782,13 @@ const ENVELOPES = {
     src: './videos/posidelki.mp4',
     poster: './img/poster_moments.jpg',
     previewNote: 'Полное видео (1:36, 14 моментов) уже вшито в архив сайта katya_35_site_netlify.zip! А в чате оно лежит карточкой kogda_skuchaesh_po_posidelkam.mp4.'
+  },
+  city: {
+    title: 'Когда заскучаешь по родному городу',
+    type: 'video',
+    src: './videos/city.mp4',
+    poster: './img/poster_city.jpg',
+    previewNote: 'Полное видео про Тольятти с нашей песней (2:25) уже добавлено на сайт и лежит в чате карточкой kogda_zaskuchaesh_po_gorodu.mp4!'
   },
   bonus: {
     title: '5 секунд чистого вайба',
