@@ -692,6 +692,7 @@ section {
 .env-core.bg-moments::before { background-image: url('./img/pol_lights.jpg'); }
 .env-core.bg-city::before { background-image: url('./img/poster_city.jpg'); }
 .env-core.bg-sad::before { background-image: url('./img/poster_sad.jpg'); }
+.env-core.bg-comp::before { background-image: url('./img/poster_comp.jpg'); }
 .env-core.bg-meet::before { background-image: url('./img/poster_meet.jpg'); }
 .env-core.bg-bonus::before { background-image: url('./img/pol_nature.jpg'); }
 .env-core > * { position: relative; z-index: 2; }
@@ -1395,20 +1396,20 @@ footer strong { color: var(--gold-soft); }
         </div>
       </div>
 
-      <!-- 05 COMPLIMENT (COMING TOMORROW) -->
+      <!-- 05 COMPLIMENT (READY!) -->
       <div class="bezel env-card third" data-env="compliment">
-        <div class="bezel-core env-core">
+        <div class="bezel-core env-core has-bg bg-comp">
           <div class="env-top">
             <span class="env-num">КОНВЕРТ 05</span>
-            <span class="env-status soon">Видео в пути</span>
+            <span class="env-status ready">Видео · 1:12</span>
           </div>
           <div>
             <h3 class="env-title">Когда нужен срочный комплимент</h3>
             <p class="env-desc">Выключаем самокритику и слушаем 5 железных фактов о том, какая ты шикарная.</p>
           </div>
           <div class="env-foot">
-            <span>Открыть факты</span>
-            <span class="env-arrow">↗</span>
+            <span>Открыть конверт</span>
+            <span class="env-arrow">▶</span>
           </div>
         </div>
       </div>
@@ -1808,8 +1809,10 @@ const ENVELOPES = {
   },
   compliment: {
     title: 'Когда нужен срочный комплимент',
-    type: 'letter',
-    html: '<div class="modal-letter"><p><strong>Выключаем самокритику и слушаем факты:</strong></p><ul><li>Ты невероятно красивая — вообще всегда, даже с растрёпанными волосами дома.</li><li>Рядом с тобой людям становится тепло и легко — у тебя редкая живая энергия.</li><li>Ты гораздо сильнее и круче, чем сама о себе думаешь.</li><li>Ты — наш человек на миллион. Выпрями спину и улыбнись!</li></ul><div class="modal-badge-soon">🎬 Завтра сюда вставим видео-комплимент от всех 5 подруг!</div></div>'
+    type: 'video',
+    src: './videos/compliment.mp4',
+    poster: './img/poster_comp.jpg',
+    previewNote: 'Видео-комплимент от всех 5 подруг (1:12) с субтитрами и музыкой уже добавлено на сайт и лежит в чате карточкой kogda_nuzhen_kompliment.mp4!'
   },
   meet: {
     title: 'Когда думаешь: ну когда же мы увидимся?',
