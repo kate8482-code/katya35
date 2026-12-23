@@ -691,6 +691,7 @@ section {
 .env-core.bg-laugh::before { background-image: url('./img/pol_sober.jpg'); }
 .env-core.bg-moments::before { background-image: url('./img/pol_lights.jpg'); }
 .env-core.bg-city::before { background-image: url('./img/poster_city.jpg'); }
+.env-core.bg-sad::before { background-image: url('./img/poster_sad.jpg'); }
 .env-core.bg-bonus::before { background-image: url('./img/pol_nature.jpg'); }
 .env-core > * { position: relative; z-index: 2; }
 
@@ -1375,20 +1376,20 @@ footer strong { color: var(--gold-soft); }
         </div>
       </div>
 
-      <!-- 04 SAD DAY (COMING TOMORROW - WITH WARM LETTER PREVIEW) -->
+      <!-- 04 SAD DAY (READY!) -->
       <div class="bezel env-card third" data-env="sad">
-        <div class="bezel-core env-core">
+        <div class="bezel-core env-core has-bg bg-sad">
           <div class="env-top">
             <span class="env-num">КОНВЕРТ 04</span>
-            <span class="env-status soon">Видео в пути</span>
+            <span class="env-status ready">Видео · 1:25</span>
           </div>
           <div>
             <h3 class="env-title">Когда день не задался или накрыла грусть</h3>
             <p class="env-desc">Круглосуточная служба экстренной поддержки из Тольятти от всех 5 подруг.</p>
           </div>
           <div class="env-foot">
-            <span>Открыть записку</span>
-            <span class="env-arrow">↗</span>
+            <span>Открыть конверт</span>
+            <span class="env-arrow">▶</span>
           </div>
         </div>
       </div>
@@ -1799,8 +1800,10 @@ const ENVELOPES = {
   },
   sad: {
     title: 'Когда день не задался или накрыла грусть',
-    type: 'letter',
-    html: '<div class="modal-letter"><p><strong>Стоп. Выдыхай.</strong> Ты дозвонилась в круглосуточную службу поддержки из Тольятти.</p><p style="margin-top:10px;">Сегодня ничего не нужно героически тащить. Хочется под плед и тупой сериал — официально разрешаем. Ты невероятно смелая и сильная, а между нами ровно один звонок. Обнимаем крепко-крепко!</p><div class="modal-badge-soon">🎬 Завтра сюда вставим готовое видео от всех 5 подруг!</div></div>'
+    type: 'video',
+    src: './videos/sad.mp4',
+    poster: './img/poster_sad.jpg',
+    previewNote: 'Полное видео поддержки от всех 5 подруг (1:25) с субтитрами и тихой музыкой уже добавлено на сайт и лежит в чате карточкой kogda_den_ne_zadalsya.mp4!'
   },
   compliment: {
     title: 'Когда нужен срочный комплимент',
